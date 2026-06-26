@@ -1,0 +1,6 @@
+merchant_code,merchant_name,upi_id,city,category
+M001,Sharma Kirana Store,sharmastore@oksbi,Delhi,Grocery
+M002,Raj Medical Store,rajmed@okaxis,Delhi,Pharmacy
+M003,Anand Cafe,anandcafe@paytm,Mumbai,Food
+M004,City Books,citybooks@iblr,Bhopal,Stationery
+M005,Singh Electronics,singhelec@oksbi,Indore,Electronics

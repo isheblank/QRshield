@@ -1,0 +1,1335 @@
+Perfect — let’s turn **Problem 9 / Problem 22** into a **real build blueprint** you can actually follow.
+
+# **MASTER PROJECT SPEC**
+
+# **QRShield**
+
+## **Computer-Vision-Based QR Code Hijacking and Overlay Protection Tool for UPI Fraud Prevention**
+
+---
+
+# 1) Project Summary
+
+## **Project Type**
+
+**Mock UPI scanner app prototype** with cybersecurity + computer vision fraud detection.
+
+## **What it simulates**
+
+A **UPI “Scan & Pay” app scanner** that does more than just decode a QR code.
+When a user scans a merchant QR, the app:
+
+1. **reads the QR / UPI payment payload**
+2. **checks whether the QR appears physically tampered or overlaid**
+3. **verifies merchant / UPI identity against a trusted merchant database**
+4. **shows a fraud-risk verdict before payment**
+
+---
+
+# 2) Final Project Definition
+
+## **One-line project definition**
+
+**QRShield is a mock UPI scanner application that uses computer vision to detect suspicious QR overlay tampering and verify decoded merchant payment details before a user proceeds with payment.**
+
+## **Problem it solves**
+
+In real life, scammers paste fake QR stickers over merchant QR codes so customer payments go to the wrong account. A normal UPI app scanner only reads the visible QR. **QRShield adds a fraud-detection layer** to warn the user if the scanned QR looks tampered or mismatched.
+
+---
+
+# 3) Final Scope — What You ARE Building
+
+## **You are building Option B**
+
+# **Mock UPI Scanner App Prototype**
+
+This means:
+
+* not a real payment app
+* not connected to a real bank / UPI gateway
+* not processing actual transactions
+
+It **looks and behaves like a scan-and-pay app**, but its purpose is **fraud-risk detection and warning**.
+
+---
+
+# 4) Core Project Goals
+
+## **Primary goals**
+
+The app should:
+
+### **A. Scan a QR image or webcam frame**
+
+* detect QR region
+* decode QR payload
+
+### **B. Perform visual tampering analysis**
+
+Check whether the QR looks like:
+
+* sticker pasted over another sticker
+* border misalignment
+* double-layered edges
+* visible overlay shadows / boundaries
+* suspicious pasted-region structure
+
+### **C. Verify merchant/payment destination**
+
+* extract merchant / UPI ID from QR payload
+* compare against a small trusted merchant database
+
+### **D. Produce a risk verdict**
+
+* Safe
+* Suspicious
+* High Risk / Possible Hijack
+
+---
+
+# 5) System Features
+
+# **MUST-HAVE FEATURES**
+
+These are the features I strongly recommend you implement for the final project.
+
+## **Feature 1 — Mock UPI-style Scanner UI**
+
+A simple UI with:
+
+* **Home / Scan QR**
+* image upload or webcam scan
+* result page with merchant + risk verdict
+
+---
+
+## **Feature 2 — QR Detection & Decoding**
+
+* detect QR code in image
+* decode its payload
+* show the extracted text / UPI URI / merchant identifier
+
+Use:
+
+* **pyzbar**
+* optionally OpenCV QRCodeDetector as backup
+
+---
+
+## **Feature 3 — Overlay / Tampering Detection**
+
+This is the main cybersecurity part.
+
+The system should analyze the scanned QR image for signs like:
+
+* abnormal outer contour
+* inconsistent rectangular boundary
+* misalignment between QR code and surrounding printed box
+* extra edge layers / sticker borders
+* visible pasted sticker shadow / seam
+* suspicious corner patterns
+
+---
+
+## **Feature 4 — Merchant Verification**
+
+Use a local merchant dataset containing sample entries like:
+
+* merchant name
+* UPI ID
+* merchant ID / store code
+* optional expected QR label
+
+When a QR is scanned:
+
+* extract merchant / payee details from QR
+* compare with trusted merchant record
+* if mismatch → increase risk
+
+---
+
+## **Feature 5 — Final Fraud Risk Verdict**
+
+The app should combine:
+
+* **tampering score**
+* **merchant verification result**
+* **QR decode success / anomalies**
+
+And output:
+
+* **Safe**
+* **Suspicious**
+* **High Risk – Possible QR Hijack**
+
+---
+
+## **Feature 6 — Reason/Explanation Panel**
+
+Show *why* the QR was flagged, e.g.:
+
+* “Double outer boundary detected”
+* “Possible sticker edge / layer shadow found”
+* “Decoded UPI ID does not match trusted merchant record”
+
+This makes the project much stronger in demo/viva.
+
+---
+
+# **GOOD OPTIONAL FEATURES**
+
+Add only if time permits.
+
+## Optional 1 — Webcam live scanning
+
+Instead of only image upload, allow webcam capture.
+
+## Optional 2 — Bounding box / annotated output image
+
+Draw the detected QR box and highlight suspicious regions.
+
+## Optional 3 — Tamper confidence score
+
+Show something like:
+
+* Tamper Risk: **72%**
+* Merchant Match Confidence: **No Match**
+
+## Optional 4 — Scan history log
+
+Keep a small local log of:
+
+* image name
+* merchant decoded
+* verdict
+* timestamp
+
+## Optional 5 — “What should user do?” advice
+
+Example:
+
+* “Do not proceed with payment”
+* “Ask merchant to verify UPI ID”
+* “Rescan in better lighting”
+
+---
+
+# 6) What the app should NOT do
+
+To keep scope clean:
+
+## Don’t build:
+
+* real payment integration
+* actual UPI transaction execution
+* full Android app unless you’re forced to
+* deep learning overlay detection
+* cloud deployment complexity
+* real merchant bank verification APIs
+
+---
+
+# 7) Recommended Tech Stack
+
+## **My recommended stack for you**
+
+# **Streamlit + Python + OpenCV + pyzbar**
+
+Why Streamlit:
+
+* fastest to build
+* clean demo UI
+* easier than Flask if you’re building solo
+* easy file upload and result display
+* easy to show images, warnings, tables
+
+---
+
+## Final stack
+
+### **Frontend / App UI**
+
+* **Streamlit**
+
+### **Computer Vision**
+
+* **OpenCV (cv2)**
+
+### **QR Decoding**
+
+* **pyzbar**
+* optional OpenCV QRCodeDetector fallback
+
+### **Data Handling**
+
+* **pandas**
+* **json**
+* optional **sqlite** later if needed
+
+### **Image / array processing**
+
+* **NumPy**
+
+### **Visualization / image annotation**
+
+* OpenCV drawing functions
+
+---
+
+# 8) Final System Architecture
+
+# **High-Level Architecture**
+
+## **User Layer**
+
+User uploads/scans a merchant QR image.
+
+## **App/UI Layer**
+
+Streamlit app handles:
+
+* file upload / webcam input
+* display of results
+* risk card / warnings
+
+## **QR Processing Layer**
+
+* detect QR code
+* decode QR payload
+* return QR bounding box + content
+
+## **Tamper Analysis Layer**
+
+* preprocess image
+* isolate QR region
+* compute overlay heuristics
+* generate tamper score + reasons
+
+## **Merchant Verification Layer**
+
+* parse decoded UPI payload
+* extract UPI ID / payee
+* compare with trusted merchant DB
+* return match / mismatch
+
+## **Risk Engine Layer**
+
+Combine:
+
+* tamper score
+* merchant verification
+* QR validity
+  into final verdict.
+
+## **Output Layer**
+
+Display:
+
+* merchant info
+* decoded QR
+* tamper findings
+* risk verdict
+* recommendation
+
+---
+
+# 9) Data Flow / Processing Flow
+
+# **Actual app workflow**
+
+## **Step 1 — Upload / Scan**
+
+User uploads image or captures QR image.
+
+## **Step 2 — Image preprocessing**
+
+* resize
+* normalize
+* grayscale
+* optional denoise
+
+## **Step 3 — QR detection**
+
+* find QR
+* decode content
+* extract QR bounding box / region
+
+## **Step 4 — Tamper analysis**
+
+On the QR region + nearby boundary:
+
+* edge analysis
+* contour analysis
+* rectangular boundary consistency
+* shadow / seam analysis
+* border alignment check
+* corner consistency check
+
+## **Step 5 — Merchant verification**
+
+* parse decoded payload
+* extract UPI ID / payee
+* compare with trusted merchant records
+
+## **Step 6 — Risk scoring**
+
+Combine:
+
+* tamper heuristics
+* merchant mismatch
+* QR anomalies
+
+## **Step 7 — Display results**
+
+* decoded UPI / merchant
+* tamper score
+* merchant match status
+* verdict
+* explanation
+
+---
+
+# 10) Final Folder Structure
+
+Here’s the structure I recommend.
+
+```text
+qrshield/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+├── data/
+│   ├── merchants.csv
+│   ├── test_images/
+│   │   ├── clean/
+│   │   ├── tampered/
+│   │   └── mixed/
+│   └── sample_outputs/
+│
+├── src/
+│   ├── __init__.py
+│   ├── config.py
+│   │
+│   ├── qr/
+│   │   ├── __init__.py
+│   │   ├── qr_detector.py
+│   │   └── qr_parser.py
+│   │
+│   ├── tamper/
+│   │   ├── __init__.py
+│   │   ├── preprocess.py
+│   │   ├── tamper_analyzer.py
+│   │   ├── contour_checks.py
+│   │   ├── border_checks.py
+│   │   └── shadow_checks.py
+│   │
+│   ├── merchant/
+│   │   ├── __init__.py
+│   │   ├── merchant_db.py
+│   │   └── verifier.py
+│   │
+│   ├── risk/
+│   │   ├── __init__.py
+│   │   └── risk_engine.py
+│   │
+│   ├── ui/
+│   │   ├── __init__.py
+│   │   └── helpers.py
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       ├── image_utils.py
+│       ├── draw_utils.py
+│       └── logging_utils.py
+│
+└── docs/
+    ├── architecture.png
+    ├── flowchart.png
+    └── report_notes.md
+```
+
+---
+
+# 11) File-by-File Module Plan
+
+Now the important part: **what each file should do**.
+
+---
+
+# **app.py**
+
+## Role:
+
+Main Streamlit app entry point.
+
+## Responsibilities:
+
+* page title / UI layout
+* upload image or capture input
+* call QR detector
+* call tamper analyzer
+* call merchant verifier
+* call risk engine
+* display results
+
+---
+
+# **src/config.py**
+
+## Role:
+
+Central config/constants file.
+
+## Store:
+
+* paths to merchant CSV
+* image size constants
+* threshold values for tamper risk
+* risk score weights
+* UI constants / labels
+
+Example:
+
+```python
+MERCHANT_DB_PATH = "data/merchants.csv"
+TAMPER_THRESHOLD = 0.6
+MISMATCH_RISK_WEIGHT = 0.35
+TAMPER_RISK_WEIGHT = 0.65
+```
+
+---
+
+# **src/qr/qr_detector.py**
+
+## Role:
+
+Detect and decode QR code from image.
+
+## Functions:
+
+* `detect_qr(image)`
+* `decode_qr(image)`
+* `get_qr_bbox(image)`
+
+## Output:
+
+* decoded payload
+* QR bounding box coordinates
+* cropped QR region
+* detection status
+
+---
+
+# **src/qr/qr_parser.py**
+
+## Role:
+
+Parse decoded QR payload.
+
+## Responsibilities:
+
+If QR contains UPI payment string like:
+`upi://pay?pa=merchant@upi&pn=StoreName`
+
+extract:
+
+* `pa` → payee address / UPI ID
+* `pn` → payee name
+* raw payload text
+
+## Functions:
+
+* `parse_upi_payload(payload)`
+* `extract_merchant_fields(payload)`
+
+---
+
+# **src/tamper/preprocess.py**
+
+## Role:
+
+Prepare image / QR crop for tamper analysis.
+
+## Steps:
+
+* grayscale
+* blur / denoise
+* thresholding
+* edge map generation
+* contour enhancement
+
+## Functions:
+
+* `preprocess_qr_region(qr_crop)`
+* `get_edge_map(qr_crop)`
+* `normalize_qr_crop(qr_crop)`
+
+---
+
+# **src/tamper/contour_checks.py**
+
+## Role:
+
+Analyze contour structure around QR.
+
+## What it checks:
+
+* is there an outer contour around the QR?
+* are there multiple nested rectangular contours?
+* does the QR region appear to have a second pasted boundary?
+
+## Possible outputs:
+
+* number of candidate outer rectangles
+* contour irregularity score
+* contour overlap score
+
+---
+
+# **src/tamper/border_checks.py**
+
+## Role:
+
+Check border alignment / double-boundary issues.
+
+## Heuristics:
+
+* compare detected QR box vs surrounding rectangular borders
+* detect extra outer sticker box
+* measure border symmetry / alignment
+* detect double-corner patterns
+
+---
+
+# **src/tamper/shadow_checks.py**
+
+## Role:
+
+Detect possible overlay shadows / seams.
+
+## Heuristics:
+
+* local contrast difference around QR edges
+* thin dark/light boundary bands
+* edge discontinuity in outer border zone
+* texture change around sticker boundary
+
+This won’t be perfect, but it’s good enough for a student prototype.
+
+---
+
+# **src/tamper/tamper_analyzer.py**
+
+## Role:
+
+Main tampering analysis engine.
+
+## It should:
+
+* call preprocess
+* call contour checks
+* call border checks
+* call shadow checks
+* combine results into:
+
+  * **tamper score**
+  * **tamper reasons**
+  * **tamper label**
+
+## Example output:
+
+```python
+{
+    "tamper_score": 0.78,
+    "tamper_detected": True,
+    "reasons": [
+        "Double boundary detected",
+        "Possible sticker edge shadow found"
+    ]
+}
+```
+
+---
+
+# **src/merchant/merchant_db.py**
+
+## Role:
+
+Load merchant records from CSV.
+
+## Merchant file fields:
+
+* merchant_name
+* upi_id
+* merchant_code
+* city (optional)
+* category (optional)
+
+## Functions:
+
+* `load_merchant_db(path)`
+* `find_by_upi(upi_id)`
+* `find_by_name(name)`
+
+---
+
+# **src/merchant/verifier.py**
+
+## Role:
+
+Check whether scanned merchant/UPI info matches trusted records.
+
+## Logic:
+
+* compare extracted UPI ID with merchant DB
+* compare merchant name if available
+* return match/mismatch/unknown
+
+## Output:
+
+```python
+{
+    "merchant_found": True,
+    "merchant_match": False,
+    "matched_record": {...},
+    "verification_message": "UPI ID mismatch with expected merchant record"
+}
+```
+
+---
+
+# **src/risk/risk_engine.py**
+
+## Role:
+
+Combine all evidence into final verdict.
+
+## Inputs:
+
+* QR detection success
+* tamper score
+* merchant verification result
+
+## Outputs:
+
+* final verdict
+* overall risk score
+* recommendation
+
+## Example:
+
+```python
+{
+    "risk_score": 0.84,
+    "verdict": "High Risk - Possible QR Hijack",
+    "recommendation": "Do not proceed with payment. Verify merchant UPI ID manually."
+}
+```
+
+---
+
+# **src/ui/helpers.py**
+
+## Role:
+
+Streamlit UI helper functions.
+
+## Responsibilities:
+
+* render risk card
+* render merchant details
+* render tamper findings
+* display annotated image
+
+---
+
+# **src/utils/image_utils.py**
+
+## Role:
+
+General image loading / resizing / conversions.
+
+## Functions:
+
+* `load_image(uploaded_file)`
+* `resize_for_processing(image)`
+* `crop_region(image, bbox)`
+
+---
+
+# **src/utils/draw_utils.py**
+
+## Role:
+
+Draw bounding boxes / labels / suspicious region markers.
+
+## Functions:
+
+* `draw_qr_box(image, bbox)`
+* `draw_tamper_warning(image, bbox, label)`
+
+---
+
+# **src/utils/logging_utils.py**
+
+## Role:
+
+Optional logging helper if you keep scan history.
+
+---
+
+# 12) UI / App Screen Design
+
+Because you chose **Option B – Mock UPI Scanner App Prototype**, the UI matters.
+
+# **App Screen Plan**
+
+---
+
+# **Screen 1 — Home / Scan QR**
+
+### Components:
+
+* App title: **QRShield**
+* short description
+* upload QR image button
+* optional “Use webcam” section
+* sample image selector for demo
+
+### Suggested UI text:
+
+> “Scan a merchant QR to check for possible overlay fraud before payment.”
+
+---
+
+# **Screen 2 — Processing / Scan Preview**
+
+After image upload:
+
+* show uploaded image
+* “Analyze QR” button
+* maybe show loading spinner
+
+---
+
+# **Screen 3 — Scan Result Dashboard**
+
+This is the main result screen.
+
+## Show 4 cards:
+
+### **Card 1 — QR Detection**
+
+* QR found / not found
+* decoded payload preview
+
+### **Card 2 — Merchant Details**
+
+* merchant name
+* UPI ID
+* raw QR type / payload
+
+### **Card 3 — Tamper Analysis**
+
+* tamper score
+* suspicious findings
+* “No visible overlay detected” or warning
+
+### **Card 4 — Final Risk Verdict**
+
+* Safe / Suspicious / High Risk
+* recommendation
+
+---
+
+# **Screen 4 — Annotated Image View**
+
+Show image with:
+
+* QR bounding box
+* highlighted suspicious border region
+* optional notes
+
+---
+
+# 13) Merchant Database Design
+
+Use a simple CSV file:
+
+## **data/merchants.csv**
+
+Example:
+
+```csv
+merchant_code,merchant_name,upi_id,city,category
+M001,Sharma Kirana Store,sharmastore@oksbi,Delhi,Grocery
+M002,Raj Medical Store,rajmed@okaxis,Delhi,Pharmacy
+M003,Anand Cafe,anandcafe@paytm,Mumbai,Food
+M004,City Books,citybooks@iblr,Bhopal,Stationery
+M005,Singh Electronics,singhelec@oksbi,Indore,Electronics
+```
+
+---
+
+# 14) Tampering Detection Strategy — Practical Version
+
+This is the **most important technical design decision**.
+
+You do **not** need an advanced AI model.
+For a 20-day academic prototype, use a **heuristic computer vision pipeline**.
+
+# **Recommended Tamper Detection Pipeline**
+
+## **Step A — Isolate QR region**
+
+From QR detection, get:
+
+* QR bounding box
+* crop QR region
+* crop a slightly larger margin around it
+
+---
+
+## **Step B — Preprocess**
+
+* grayscale
+* Gaussian blur
+* Canny edge detection
+* adaptive threshold
+
+---
+
+## **Step C — Run 4 heuristic checks**
+
+# **Check 1: Outer Contour / Double Rectangle Check**
+
+Goal: detect whether a second sticker boundary exists around the QR.
+
+### Method:
+
+* find contours around QR crop
+* approximate polygons
+* count rectangular contours surrounding QR
+* if multiple close rectangular boundaries exist → suspicious
+
+### Suspicious sign:
+
+A QR pasted on top of another sticker may show:
+
+* one QR boundary
+* one larger sticker boundary
+* inconsistent spacing
+
+---
+
+# **Check 2: Border Alignment Check**
+
+Goal: detect misalignment between QR and surrounding rectangular sticker.
+
+### Method:
+
+* compare QR bounding box with nearest outer rectangular contour
+* measure symmetry / center alignment
+* if QR is oddly shifted inside a larger rectangular boundary → suspicious
+
+---
+
+# **Check 3: Shadow / Edge Discontinuity Check**
+
+Goal: detect visible sticker seam / overlay shadow.
+
+### Method:
+
+* inspect thin margin around QR
+* compute edge density and intensity transitions
+* look for abnormal dark/light strip on one side of QR border
+* compare top/bottom/left/right edge zones
+
+### Suspicious sign:
+
+Overlay stickers often produce:
+
+* thin shadow line
+* hard pasted seam
+* local contrast change
+
+---
+
+# **Check 4: Corner / Boundary Irregularity Check**
+
+Goal: detect double-corner / pasted-corner effect.
+
+### Method:
+
+* inspect corner zones of QR bounding box
+* detect extra L-shaped or rectangular corner lines
+* if corners suggest an extra sticker layer → suspicious
+
+---
+
+# 15) Tamper Score Formula
+
+Use a simple weighted score.
+
+## Example:
+
+```python
+tamper_score = (
+    0.35 * contour_score +
+    0.25 * border_misalignment_score +
+    0.25 * shadow_score +
+    0.15 * corner_irregularity_score
+)
+```
+
+Then:
+
+```python
+if tamper_score >= 0.70:
+    tamper_label = "High"
+elif tamper_score >= 0.40:
+    tamper_label = "Suspicious"
+else:
+    tamper_label = "Low"
+```
+
+---
+
+# 16) Final Risk Engine Logic
+
+Now combine **tampering** + **merchant verification**.
+
+## Suggested risk rules
+
+### **Case 1 — Safe**
+
+* QR detected
+* tamper score low
+* merchant match found
+
+### **Case 2 — Suspicious**
+
+* QR detected
+* tamper score medium
+* OR merchant unknown
+* OR minor mismatch
+
+### **Case 3 — High Risk**
+
+* tamper score high
+* OR tamper score medium + merchant mismatch
+* OR decoded UPI clearly mismatches trusted merchant record
+
+---
+
+## Example formula
+
+```python
+overall_risk = (
+    0.65 * tamper_score +
+    0.35 * merchant_mismatch_score
+)
+```
+
+Where:
+
+* merchant_mismatch_score = 0 if match
+* 0.5 if unknown
+* 1.0 if confirmed mismatch
+
+---
+
+# 17) Output Format
+
+When a scan completes, the app should produce structured output like:
+
+```python
+{
+    "qr_found": True,
+    "decoded_payload": "upi://pay?pa=fraud@upi&pn=FakeStore",
+    "merchant_name": "FakeStore",
+    "upi_id": "fraud@upi",
+    "tamper_score": 0.81,
+    "tamper_reasons": [
+        "Double boundary detected",
+        "Sticker shadow anomaly near right edge"
+    ],
+    "merchant_match": False,
+    "risk_score": 0.88,
+    "verdict": "High Risk - Possible QR Hijack",
+    "recommendation": "Do not proceed. Verify merchant identity manually."
+}
+```
+
+---
+
+# 18) Dataset / Demo Data Plan
+
+This part matters a lot because you need examples to test.
+
+# **Build your own mini dataset**
+
+## **A. Clean QR images**
+
+Create **15–25 clean merchant QR images**
+
+* generate QR codes for sample UPI IDs
+* print or display them
+* capture with phone in different conditions:
+
+  * front view
+  * slight tilt
+  * different lighting
+  * blur
+  * distance variations
+
+---
+
+## **B. Tampered / overlay QR images**
+
+Create **15–25 tampered examples**
+
+* print / show original merchant QR
+* place another smaller QR sticker/image on top
+* take photos
+* vary:
+
+  * overlay alignment
+  * size
+  * lighting
+  * shadow direction
+  * angle
+
+---
+
+## **C. Mixed test set**
+
+Prepare:
+
+* clean images
+* tampered images
+* hard cases:
+
+  * low light
+  * partial blur
+  * skew
+  * noisy background
+
+---
+
+# 19) 20-Day Implementation Roadmap
+
+Here’s the roadmap I’d use.
+
+# **PHASE 1 — Setup + Dataset + UI Skeleton**
+
+## **Day 1**
+
+* create project folder
+* set up virtual environment
+* install packages
+* initialize Streamlit app
+
+## **Day 2**
+
+* create merchant CSV
+* create sample QR codes
+* plan app screens
+
+## **Day 3**
+
+* capture clean QR images
+* capture tampered QR images
+* organize dataset folders
+
+## **Day 4**
+
+* build basic Streamlit upload page
+* display uploaded image
+* create project config file
+
+---
+
+# **PHASE 2 — QR Detection & Parsing**
+
+## **Day 5**
+
+* implement QR detection using pyzbar
+* show decoded payload in app
+
+## **Day 6**
+
+* implement QR bounding box drawing
+* save QR crop region
+
+## **Day 7**
+
+* implement UPI payload parser
+* extract merchant name / UPI ID
+
+---
+
+# **PHASE 3 — Tamper Analysis**
+
+## **Day 8**
+
+* implement preprocessing pipeline
+* grayscale, threshold, edges
+
+## **Day 9**
+
+* implement contour check
+
+## **Day 10**
+
+* implement border alignment check
+
+## **Day 11**
+
+* implement shadow / seam check
+
+## **Day 12**
+
+* implement corner irregularity check
+
+## **Day 13**
+
+* combine checks into tamper analyzer + tamper score
+
+---
+
+# **PHASE 4 — Merchant Verification + Risk Engine**
+
+## **Day 14**
+
+* implement merchant DB loader
+* implement merchant verifier
+
+## **Day 15**
+
+* implement risk engine combining tamper + merchant match
+
+## **Day 16**
+
+* connect full pipeline to app
+* show verdict card + explanation
+
+---
+
+# **PHASE 5 — Polish + Testing**
+
+## **Day 17**
+
+* add annotated output image
+* improve UI styling
+
+## **Day 18**
+
+* test on clean and tampered dataset
+* note false positives / false negatives
+
+## **Day 19**
+
+* tune thresholds
+* finalize screenshots / demo examples
+
+## **Day 20**
+
+* documentation
+* architecture diagram
+* flowchart
+* final report draft
+
+---
+
+# 20) Evaluation Metrics
+
+You don’t need heavy academic evaluation. Keep it simple and honest.
+
+## Suggested metrics
+
+### **QR Detection Success Rate**
+
+How many images successfully decode.
+
+### **Tamper Detection Accuracy**
+
+Number of correctly flagged tampered images / total tampered images.
+
+### **False Positives**
+
+Clean images wrongly flagged as tampered.
+
+### **Merchant Verification Accuracy**
+
+How often the system correctly matches or mismatches merchant data.
+
+### **End-to-End Fraud Warning Accuracy**
+
+How often the final verdict is appropriate on test images.
+
+---
+
+# 21) Suggested Final Project Title Options
+
+## Best title:
+
+# **QRShield: A Mock UPI Scanner for QR Overlay Hijack Detection and Merchant Verification**
+
+Other options:
+
+* **SecureScan UPI: QR Tamper Detection for Merchant Payment Fraud Prevention**
+* **QRGuard: Computer Vision for UPI QR Overlay Fraud Detection**
+* **UPI SafeScan: Tamper-Aware Merchant QR Verification System**
+
+---
+
+# 22) What to say if someone asks “Is this a real UPI app?”
+
+Use this answer:
+
+> “No. This is a **mock UPI scanner prototype** designed to demonstrate how a scan-and-pay application could integrate computer vision-based tamper detection and merchant verification before payment.”
+
+That’s the right answer.
+
+---
+
+# 23) My implementation recommendation
+
+## Final decision:
+
+* **Use Streamlit**
+* **Use image upload first**
+* **Add webcam only if time remains**
+* **Use heuristic CV tamper detection, not deep learning**
+* **Use a small merchant CSV for verification**
+* **Keep the app focused on fraud warning, not payment execution**
+
+---
+
+# 24) What I recommend we do next
+
+Now that the project spec is locked, the best next step is to **start building the project skeleton**.
+
+## I can do that right now and save you a lot of time:
+
+### I can generate the **actual starter code structure** for:
+
+* `app.py`
+* `config.py`
+* `qr_detector.py`
+* `qr_parser.py`
+* `merchant_db.py`
+* `verifier.py`
+* `risk_engine.py`
+
+So you’ll have the **base project code** ready to run, and then we’ll fill in tamper detection step by step.
+
+## If you want, say:
+
+# **“generate the starter project code”**
+
+and I’ll write the first full codebase skeleton for QRShield.
