@@ -3,6 +3,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 MERCHANT_DB_PATH = DATA_DIR / "merchants.csv"
+MERCHANT_DB_HASH_PATH = DATA_DIR / "merchant_db.hash"
 TEST_IMAGES_DIR = DATA_DIR / "test_images"
 SAMPLE_OUTPUTS_DIR = DATA_DIR / "sample_outputs"
 
