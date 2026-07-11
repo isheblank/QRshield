@@ -6,3 +6,7 @@ __pycache__/
 .streamlit/
 .DS_Store
 Thumbs.db
+info.txt
+info2.txt
+data/merchant_db.hash
+data/test_images/
