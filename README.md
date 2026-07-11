@@ -1,14 +1,19 @@
 # QRShield
 
-Mock UPI scanner prototype that detects possible QR overlay tampering and verifies merchant details against a trusted local database.
+QRShield is a prototype QR payment scanner that analyzes uploaded QR images for possible tampering and checks whether the merchant matches a trusted local database.
 
-## Features
+## What it does
 
-- Streamlit-based mock Scan & Pay UI
-- QR detection and decoding (pyzbar + OpenCV fallback)
-- Heuristic tamper analysis (contour, border, shadow, corner checks)
-- Merchant verification from `data/merchants.csv`
-- Final risk verdict: Safe / Suspicious / High Risk
+- Provides a simple Streamlit-based mock scan-and-pay interface
+- Detects and decodes QR codes from images
+- Runs heuristic tamper analysis to flag suspicious overlays or edits
+- Verifies merchant details against local merchant data
+- Produces a final risk verdict: Safe, Suspicious, or High Risk
+
+## Requirements
+
+- Python 3.10+
+- Windows users may need the ZBar library for pyzbar to work correctly
 
 ## Setup
 
@@ -19,21 +24,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### Windows note (pyzbar)
-
-pyzbar requires the ZBar library. If QR decoding fails after install, download the ZBar DLL bundle for Windows and ensure it is on your PATH, or install via:
-
-```bash
-pip install pyzbar[scripts]
-```
-
-## Generate sample QR images
-
-```bash
-python scripts/generate_sample_qrs.py
-```
-
-This creates test QR images in `data/test_images/clean/` and `data/test_images/tampered/`.
+If QR decoding fails on Windows, install the ZBar DLL bundle and make sure it is available on your PATH.
 
 ## Run the app
 
@@ -41,25 +32,31 @@ This creates test QR images in `data/test_images/clean/` and `data/test_images/t
 streamlit run app.py
 ```
 
+## Optional: generate sample QR images
+
+```bash
+python scripts/generate_sample_qrs.py
+```
+
+This creates local sample images for testing. These files are not tracked in the repository by default.
+
 ## Project structure
 
-```
-app.py                 # Streamlit entry point
-data/                  # Merchant DB and test images
-src/qr/                # QR detection and UPI parsing
-src/tamper/            # Tamper analysis pipeline
-src/merchant/          # Merchant DB and verification
-src/risk/              # Risk scoring engine
-src/ui/                # Streamlit UI helpers
-src/utils/             # Image and logging utilities
-```
+- app.py: Streamlit entry point
+- data/: merchant database and local test assets
+- src/qr/: QR detection and parsing logic
+- src/tamper/: tamper analysis pipeline
+- src/merchant/: merchant verification logic
+- src/risk/: risk scoring engine
+- src/ui/: Streamlit UI helpers
+- src/utils/: image and logging utilities
 
-## Demo workflow
+## Usage
 
-1. Upload a merchant QR image (or use a generated sample).
-2. Click **Analyze QR**.
-3. Review tamper findings, merchant match status, and final verdict.
+1. Launch the app with Streamlit.
+2. Upload a QR image or use a generated sample.
+3. Click Analyze QR to review tamper findings and merchant verification results.
 
 ## Disclaimer
 
-This is an academic cybersecurity prototype. It does not connect to real UPI or banking systems and should not be used for actual payment decisions.
+This project is an academic cybersecurity prototype. It does not connect to real UPI or banking systems and should not be used for real payment decisions.
